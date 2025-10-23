@@ -11,9 +11,9 @@ class Topology(Topo):
         #     -> List of switch names
         # - hosts: List[str]
         #     -> List of host names
-        # - links: List[Tuple[str,str,int]]
-        #     -> List of links, which is represented by a tuple
-        #        The first and the second components represents name of the components
+        # - links: List[Tuple[str, str, int]]
+        #     -> List of link tuples
+        #        The first and the second components represent name of the components
         #        The third component represents cost of the link; not used in this task
         '''
         # ex) switches = ['s1'], hosts = ['h1'], links = [('s1','h1',100),]
@@ -22,7 +22,6 @@ class Topology(Topo):
         self.addLink('s1', 'h1')
         '''
         pass
-                
         ###
         # YOUR CODE HERE
         ###

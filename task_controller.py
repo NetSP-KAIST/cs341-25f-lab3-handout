@@ -2,63 +2,65 @@
 
 import pox.openflow.libopenflow_01 as of
 
-# KAIST CS341 SDN Lab Task 2, 3, 4
+# KAIST CS341 SDN Lab Task 2, 3, 4, 5, 6, 7
 #
 # All functions in this file runs on the controller:
-#   - init(net):
+#   - init(self, net):
 #       - runs only once for network, when initialized
 #       - the controller should process the given network structure for future behavior
-#   - addrule(switchname, connection):
-#       - runs when a switch connects to the controller
+#   - addrule(self, switchname, connection):
+#       - runs when the controller connects to a switch
 #       - the controller should insert routing rules to the switch
-#   - handlePacket(packet, connection):
-#       - runs when a switch sends unhandled packet to the controller
+#   - handlePacket(self, packet, connection):
+#       - runs when the controller receives unhandled packets from a switch
 #       - the controller should decide whether to handle the packet:
 #           - let the switch route the packet
 #           - drop the packet
 #
-# Task 2: Getting familiarized with POX 
+# Task 2: Getting Familiarized With POX
 #   - Let switches "flood" packets
 #   - This is not graded
-# 
+#
 # Task 3: Implementing a Simple Routing Protocol
 #   - Let switches route via Dijkstra
 #   - Match ARP and ICMP over IPv4 packets
 #
-# Task 4: Redirecting all DNS request packets to controller 
-#   - Let switches send all DNS packets to Controller
-#       - Create proper forwarding rules, send all DNS queries and responses to the controller
-#       - HTTP traffic should not be forwarded to the controller
-#       
-# Task 5: Implementing a Simple DNS-based Censorship
-#   - Check DNS request
-#       - If request contains task5-block.com, return empty DNS response instead of routing it
-#       
-# Task 6: Implementing more efficient DNS-based censorship 
-#   - Let switches send only DNS query packets to Controller
+# Task 4: Redirecting All DNS Request Packets to Controller
+#   - Let switches send all DNS request packets to controller
+#       - Create proper forwarding rules, send all DNS queries to the controller
+#       - DNS responses and HTTP traffic should not be forwarded to the controller
+#
+# Task 5: Implementing a Simple DNS-Based Censorship
+#   - Let switches send only DNS query packets to controller
 #       - Create proper forwarding rules, send only DNS queries to the controller
-#   - Check if DNS query contains cs341dangerous.com
+#   - Check if DNS query contains task5-block.com
+#       - If such query is found, return empty DNS response instead of routing it
+#
+# Task 6: Implementing More Efficient DNS-Based Censorship
+#   - Let switches send only DNS query packets to controller
+#       - Create proper forwarding rules, send only DNS queries to the controller
+#   - Check if DNS query contains task6-block.com
 #       - If such query is found, insert a new rule to switch to track the DNS response
-#           - let the swtich route DNS response to the controller
+#           - let the switch route empty DNS response to the controller
 #       - When the corresponding DNS response arrived, do followings:
-#           - parse DNS response, insert a new rule to block all traffic from/to the server
+#           - parse DNS response, insert a new rule to block all HTTP traffic from/to the server
 #           - reply the DNS request with empty DNS response
 #       - For all other packets, route them normally
 #
-# Task 7: Extending Censorship to Normal Network
-#   - At any time, HTTP and DNS server can be changed by following:
+# Task 7: Extending Censorship to a General Network Topology
+#   - At any time, HTTP and DNS servers can be changed by following:
 #     - Create new server, hosting either task7-block-<one or more digits>.com or task7-open-<one or more digits>.com
 #       - DNS server adds new record, HTTP server adds new domain
 #     - For certain domain, hosting server changes
 #       - DNS server changes record, HTTP server is replaced to another one
 #     - For certain domain, hosting stops
 #       - DNS server removes record, HTTP server removes the domain
-#  - For 3 changes above, HTTP servers and DNS servers are changed instantly
+#     - For 3 changes above, HTTP servers and DNS servers are changed instantly
 #  - Assume that
 #    - single IP might host multiple domains
-#    - the IP should be blocked if it hosts at least one task7-block-<one or more digits>.com
+#      - the IP should be blocked if it hosts at least one task7-block-<one or more digits>.com
 #    - Only one IP is assigned to one domain
-#    - If you detect different DNS response for same DNS request, assume that previous IP does not host the domain anymore
+#      - If you detect different DNS response for same DNS request, assume that previous IP does not host the domain anymore
 
 
 ###
